@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-y-pruebas:
+    runs-on: ubuntu-latest
+
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "Pruebas#CI2026"
+        ports:
+          - 1433:1433
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'Pruebas#CI2026' -C -Q 'SELECT 1' || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      PRUEBAS_SQL_SERVIDOR: "Server=localhost,1433;User Id=sa;Password=Pruebas#CI2026;TrustServerCertificate=True"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restaurar dependencias
+        run: dotnet restore Universidad.slnx
+
+      - name: Compilar
+        run: dotnet build Universidad.slnx --no-restore --configuration Release
+
+      - name: Pruebas unitarias e integración
+        run: >
+          dotnet test Universidad.slnx --no-build --configuration Release
+          --logger "trx;LogFilePrefix=resultados"
+          --collect:"XPlat Code Coverage"
+          --results-directory ./resultados-pruebas
+
+      - name: Publicar resultados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-pruebas
+          path: ./resultados-pruebas
