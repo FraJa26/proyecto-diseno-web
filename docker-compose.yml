@@ -1,0 +1,24 @@
+# Alternativa a la instalación local de SQL Server.
+# Levanta una instancia de SQL Server 2022 en el puerto 1433.
+#
+#   docker compose up -d
+#   .\database\inicializar.ps1 -Servidor "localhost,1433" -Usuario sa -Clave "Univ3rsidad#2026"
+#
+# Luego, en cada microservicio, cambiar la cadena de conexión por:
+#   Server=localhost,1433;Database=<BaseDeDatos>;User Id=sa;Password=Univ3rsidad#2026;TrustServerCertificate=True
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: universidad-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Univ3rsidad#2026"
+      MSSQL_PID: "Express"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+
+volumes:
+  sqlserver-data:
