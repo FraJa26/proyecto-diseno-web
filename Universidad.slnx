@@ -2,5 +2,6 @@
   <Folder Name="/src/">
     <Project Path="src/backend/Cursos.API/Cursos.API.csproj" />
     <Project Path="src/backend/Estudiantes.API/Estudiantes.API.csproj" />
+    <Project Path="src/backend/Gateway/Gateway.csproj" />
   </Folder>
 </Solution>
