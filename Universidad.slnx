@@ -4,4 +4,8 @@
     <Project Path="src/backend/Estudiantes.API/Estudiantes.API.csproj" />
     <Project Path="src/backend/Gateway/Gateway.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Cursos.Tests/Cursos.Tests.csproj" />
+    <Project Path="tests/Estudiantes.Tests/Estudiantes.Tests.csproj" />
+  </Folder>
 </Solution>
