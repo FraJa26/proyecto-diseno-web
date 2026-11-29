@@ -40,6 +40,7 @@ Cada microservicio está organizado en capas:
 - YARP como API Gateway
 - OpenAPI + Swagger UI
 - xUnit, NSubstitute y WebApplicationFactory para las pruebas
+- GitHub Actions para la integración continua
 
 ## Estructura del repositorio
 
@@ -142,3 +143,5 @@ dotnet test
 - **Unitarias** (`tests/*/Unit`): validan la capa de servicios con un repositorio simulado y las reglas de validación de los DTO.
 - **Integración** (`tests/*/Integration`): levantan la API en memoria y la prueban contra una base SQL Server real
   (`EstudiantesDB_Pruebas` y `CursosDB_Pruebas`), creada con los mismos scripts de la carpeta `database/`.
+
+En GitHub Actions las pruebas se ejecutan en cada push y pull request contra un contenedor de SQL Server.
